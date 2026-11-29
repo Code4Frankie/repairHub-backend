@@ -1,10 +1,10 @@
-const express = require('express');
-const { z } = require('zod');
-const { pool, withTransaction } = require('../db');
-const { AppError, ok, asyncHandler } = require('../utils/respond');
-const validate = require('../middleware/validate');
-const { authenticate, requireRole } = require('../middleware/auth');
-const { loadProfile } = require('../services/technicianProfile');
+import express from 'express';
+import { z } from 'zod';
+import { pool, withTransaction } from '../db.js';
+import { AppError, ok, asyncHandler } from '../utils/respond.js';
+import validate from '../middleware/validate.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import { loadProfile } from '../services/technicianProfile.js';
 
 const router = express.Router();
 router.use('/technicians', authenticate, requireRole('TECHNICIAN'));
@@ -129,4 +129,4 @@ router.patch(
   })
 );
 
-module.exports = router;
+export default router;

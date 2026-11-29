@@ -1,18 +1,18 @@
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const crypto = require('crypto');
-const { z } = require('zod');
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import crypto from 'node:crypto';
+import { z } from 'zod';
 
-const config = require('../config');
-const { pool, query, withTransaction } = require('../db');
-const { AppError, ok, asyncHandler } = require('../utils/respond');
-const { toUser } = require('../utils/mappers');
-const validate = require('../middleware/validate');
-const { authenticate } = require('../middleware/auth');
-const { authLimiter } = require('../middleware/rateLimit');
-const { sendPasswordResetEmail } = require('../services/email');
-const { loadProfile } = require('../services/technicianProfile');
+import config from '../config.js';
+import { pool, query, withTransaction } from '../db.js';
+import { AppError, ok, asyncHandler } from '../utils/respond.js';
+import { toUser } from '../utils/mappers.js';
+import validate from '../middleware/validate.js';
+import { authenticate } from '../middleware/auth.js';
+import { authLimiter } from '../middleware/rateLimit.js';
+import { sendPasswordResetEmail } from '../services/email.js';
+import { loadProfile } from '../services/technicianProfile.js';
 
 const router = express.Router();
 
@@ -165,4 +165,4 @@ router.post(
   })
 );
 
-module.exports = router;
+export default router;

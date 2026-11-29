@@ -3,9 +3,9 @@
 //   Always:        categories, service areas
 //   If set:        the admin account (ADMIN_EMAIL + ADMIN_PASSWORD)
 //   If SEED_DEMO:  a demo customer and 5 verified demo technicians per category
-const bcrypt = require('bcryptjs');
-const config = require('../src/config');
-const { pool, withTransaction } = require('../src/db');
+import bcrypt from 'bcryptjs';
+import config from '../src/config.js';
+import { pool, withTransaction } from '../src/db.js';
 
 const CATEGORIES = [
   { name: 'Phones & Tablets', slug: 'phones-tablets' },

@@ -38,4 +38,4 @@ async function loadProfile(db, userId) {
   };
 }
 
-module.exports = { loadProfile };
+export { loadProfile };

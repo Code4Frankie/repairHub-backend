@@ -8,4 +8,4 @@ const toUser = (row) => ({
   createdAt: row.created_at,
 });
 
-module.exports = { toUser };
+export { toUser };

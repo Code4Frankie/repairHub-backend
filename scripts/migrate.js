@@ -1,8 +1,11 @@
 // Runs every .sql file in /migrations that has not been run yet, in order.
 // The optional reviews migration is skipped unless you pass --with-optional.
-const fs = require('fs');
-const path = require('path');
-const { pool } = require('../src/db');
+import fs from 'node:fs';
+import path from 'node:path';
+import { pool } from '../src/db.js';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 (async () => {
   const withOptional = process.argv.includes('--with-optional');
