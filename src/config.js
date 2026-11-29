@@ -1,4 +1,4 @@
-require('dotenv').config();
+import 'dotenv/config';
 
 const env = process.env;
 
@@ -30,4 +30,4 @@ if (config.jwtSecret.length < 32) {
   throw new Error('JWT_SECRET must be at least 32 characters');
 }
 
-module.exports = config;
+export default config;

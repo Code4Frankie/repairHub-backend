@@ -1,9 +1,9 @@
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
-const config = require('./config');
-const routes = require('./routes');
-const { notFound, errorHandler } = require('./middleware/errors');
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import config from './config.js';
+import routes from './routes/index.js';
+import { notFound, errorHandler } from './middleware/errors.js';
 
 const app = express();
 
@@ -34,4 +34,4 @@ app.use('/api/v1', routes);
 app.use(notFound);
 app.use(errorHandler);
 
-module.exports = app;
+export default app;

@@ -1,7 +1,8 @@
 {
-  "name": "repair-hub",
+  "name": "repairhub-backend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "RepairHub API (Group 10 capstone)",
   "main": "src/server.js",
   "engines": { "node": ">=18.11" },

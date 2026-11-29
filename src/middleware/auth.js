@@ -1,7 +1,7 @@
-const jwt = require('jsonwebtoken');
-const config = require('../config');
-const { query } = require('../db');
-const { AppError, asyncHandler } = require('../utils/respond');
+import jwt from 'jsonwebtoken';
+import config from '../config.js';
+import { query } from '../db.js';
+import { AppError, asyncHandler } from '../utils/respond.js';
 
 // 1. Who are you? Needs a valid token for a user who still exists.
 const authenticate = asyncHandler(async (req, res, next) => {
@@ -46,4 +46,4 @@ const requireVerified = asyncHandler(async (req, res, next) => {
   next();
 });
 
-module.exports = { authenticate, requireRole, requireVerified };
+export { authenticate, requireRole, requireVerified };

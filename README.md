@@ -140,7 +140,7 @@ src/
   db.js                    Postgres pool, and withTransaction(fn)
   middleware/              auth (authenticate, requireRole, requireVerified), validate, errors, rateLimit
   routes/                  one file per area, mounted in routes/index.js
-  services/                email, technician profile loader
+  services/                email, technician profile loader, notify, media
   utils/                   AppError, ok(), asyncHandler, row mappers
 scripts/                   migrate.js, seed.js
 migrations/                plain SQL, run in order
@@ -152,3 +152,19 @@ migrations/                plain SQL, run in order
 - `updated_at` is set by the code on every update. There are no database triggers.
 - The service areas in `scripts/seed.js` are placeholders. Replace them with the agreed pilot list.
 - There are no automated tests yet. The access test list is in the role-based access document.
+
+### ES modules
+
+This project uses ES modules (`import` and `export`), set by `"type": "module"` in `package.json`.
+
+- Every local import ends in `.js`: `import { query } from '../db.js';`. Without it, Node says `ERR_MODULE_NOT_FOUND`.
+- Use `export default` for one thing (a router, the Express app) and `export { a, b }` for several. Import them as `import x from` and `import { a, b } from`.
+- Never use `require(...)` or `module.exports`. `require is not defined in ES module scope` means a line was missed.
+- Built-in modules use the `node:` prefix: `import crypto from 'node:crypto';`.
+- `__dirname` does not exist. Where a script needs it, it is built from `import.meta.url`.
+- A package that only supports CommonJS may not allow `import { x } from 'pkg'`. Import the default and take the part out, as `src/db.js` does for `pg`.
+
+### Shared services
+
+- `src/services/notify.js`: `notify(userId, type, payload)` writes the in-app notification. It never throws, and you do not need to await it. Call it after your transaction commits.
+- `src/services/media.js`: `attachMedia(client, { mediaIds, userId, parent, parentId, min })` attaches uploaded photos inside your transaction, and `getPhotosFor(db, parent, ids)` loads them for a response.

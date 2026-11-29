@@ -1,5 +1,5 @@
-const rateLimit = require('express-rate-limit');
-const config = require('../config');
+import rateLimit from 'express-rate-limit';
+import config from '../config.js';
 
 const tooMany = (req, res) =>
   res.status(429).json({
@@ -16,4 +16,4 @@ const authLimiter = rateLimit({
   handler: tooMany,
 });
 
-module.exports = { authLimiter };
+export { authLimiter };

@@ -1,6 +1,6 @@
-const config = require('./config');
-const app = require('./app');
-const { pool } = require('./db');
+import config from './config.js';
+import app from './app.js';
+import { pool } from './db.js';
 
 const server = app.listen(config.port, () => {
   console.log(`RepairHub API listening on port ${config.port} (${config.env})`);

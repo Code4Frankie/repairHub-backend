@@ -1,6 +1,6 @@
-const express = require('express');
-const { query } = require('../db');
-const { ok, asyncHandler } = require('../utils/respond');
+import express from 'express';
+import { query } from '../db.js';
+import { ok, asyncHandler } from '../utils/respond.js';
 
 const router = express.Router();
 
@@ -20,4 +20,4 @@ router.get(
   })
 );
 
-module.exports = router;
+export default router;
