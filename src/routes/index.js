@@ -20,5 +20,7 @@ router.get(
 router.use(require('./lookups.routes'));
 router.use(require('./auth.routes'));
 router.use(require('./technicians.routes'));
+router.use(require('./media.routes'));
+router.use(require('./admin.verifications.routes'));
 
 module.exports = router;
