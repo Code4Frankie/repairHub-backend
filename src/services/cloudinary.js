@@ -1,5 +1,9 @@
-const cloudinary = require('cloudinary').v2;
-const { AppError } = require('../utils/respond');
+import 'dotenv/config';
+import cloudinaryPackage from 'cloudinary';
+import { AppError } from '../utils/respond.js';
+
+// cloudinary is a CommonJS package: import the default and take v2 out of it
+const cloudinary = cloudinaryPackage.v2;
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -68,17 +72,14 @@ async function uploadVerificationDocument(buffer, mimeType) {
       publicId: uploaded.public_id,
     };
   } catch (error) {
-  console.error('Verification document upload failed:', error.message);
+    console.error('Verification document upload failed:', error.message);
 
-  throw new AppError(
-    502,
-    'UPSTREAM_ERROR',
-    'Unable to securely upload verification document'
-  );
-}
+    throw new AppError(
+      502,
+      'UPSTREAM_ERROR',
+      'Unable to securely upload verification document'
+    );
+  }
 }
 
-module.exports = {
-  uploadImage,
-  uploadVerificationDocument,
-};
+export { uploadImage, uploadVerificationDocument };

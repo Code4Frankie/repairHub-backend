@@ -1,6 +1,5 @@
-
-const multer = require('multer');
-const { AppError } = require('../utils/respond');
+import multer from 'multer';
+import { AppError } from '../utils/respond.js';
 
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const documentTypes = [
@@ -32,4 +31,4 @@ const upload = multer({
   },
 });
 
-module.exports = upload;
+export default upload;

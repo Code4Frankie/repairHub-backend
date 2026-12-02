@@ -1,5 +1,5 @@
-const { ZodError } = require('zod');
-const { AppError } = require('../utils/respond');
+import { ZodError } from 'zod';
+import { AppError } from '../utils/respond.js';
 
 const send = (res, status, code, message, extra = {}) =>
   res.status(status).json({ success: false, error: { code, message, ...extra } });
@@ -31,4 +31,4 @@ function errorHandler(err, req, res, next) {
   return send(res, 500, 'INTERNAL_ERROR', 'Something went wrong');
 }
 
-module.exports = { notFound, errorHandler };
+export { notFound, errorHandler };

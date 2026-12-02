@@ -1,9 +1,12 @@
-const express = require('express');
-const { z } = require('zod');
-const { pool } = require('../db');
-const { AppError, ok, asyncHandler } = require('../utils/respond');
-const { authenticate, requireRole } = require('../middleware/auth');
-const cloudinary = require('cloudinary').v2;
+import express from 'express';
+import { z } from 'zod';
+import cloudinaryPackage from 'cloudinary';
+import { pool } from '../db.js';
+import { AppError, ok, asyncHandler } from '../utils/respond.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+
+// Already configured in services/cloudinary.js (the package keeps one shared setup)
+const cloudinary = cloudinaryPackage.v2;
 
 const router = express.Router();
 
@@ -224,4 +227,4 @@ router.post(
   })
 );
 
-module.exports = router;
+export default router;

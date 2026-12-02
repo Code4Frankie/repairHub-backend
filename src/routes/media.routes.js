@@ -1,10 +1,9 @@
-
-const express = require('express');
-const { authenticate, requireVerified } = require('../middleware/auth');
-const upload = require('../middleware/upload');
-const { uploadImage } = require('../services/cloudinary');
-const { query } = require('../db');
-const { AppError, asyncHandler, ok } = require('../utils/respond');
+import express from 'express';
+import { authenticate, requireVerified } from '../middleware/auth.js';
+import upload from '../middleware/upload.js';
+import { uploadImage } from '../services/cloudinary.js';
+import { query } from '../db.js';
+import { AppError, asyncHandler, ok } from '../utils/respond.js';
 
 const router = express.Router();
 
@@ -79,4 +78,4 @@ router.post(
   })
 );
 
-module.exports = router;
+export default router;

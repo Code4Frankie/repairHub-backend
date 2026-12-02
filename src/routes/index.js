@@ -1,6 +1,11 @@
-const express = require('express');
-const { query } = require('../db');
-const { ok, asyncHandler } = require('../utils/respond');
+import express from 'express';
+import { query } from '../db.js';
+import { ok, asyncHandler } from '../utils/respond.js';
+import lookupsRoutes from './lookups.routes.js';
+import authRoutes from './auth.routes.js';
+import techniciansRoutes from './technicians.routes.js';
+import mediaRoutes from './media.routes.js';
+import adminVerificationsRoutes from './admin.verifications.routes.js';
 
 const router = express.Router();
 
@@ -17,10 +22,10 @@ router.get(
   })
 );
 
-router.use(require('./lookups.routes'));
-router.use(require('./auth.routes'));
-router.use(require('./technicians.routes'));
-router.use(require('./media.routes'));
-router.use(require('./admin.verifications.routes'));
+router.use(lookupsRoutes);
+router.use(authRoutes);
+router.use(techniciansRoutes);
+router.use(mediaRoutes);
+router.use(adminVerificationsRoutes);
 
-module.exports = router;
+export default router;

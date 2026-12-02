@@ -1,4 +1,4 @@
-const config = require('../config');
+import config from '../config.js';
 
 async function sendPasswordResetEmail(to, link) {
   if (!config.resendApiKey) {
@@ -26,4 +26,4 @@ async function sendPasswordResetEmail(to, link) {
   if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
 }
 
-module.exports = { sendPasswordResetEmail };
+export { sendPasswordResetEmail };

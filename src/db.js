@@ -1,5 +1,7 @@
-const { Pool } = require('pg');
-const config = require('./config');
+import pg from 'pg';
+import config from './config.js';
+
+const { Pool } = pg;
 
 const pool = new Pool({
   connectionString: config.databaseUrl,
@@ -30,4 +32,4 @@ async function withTransaction(fn) {
   }
 }
 
-module.exports = { pool, query, withTransaction };
+export { pool, query, withTransaction };
