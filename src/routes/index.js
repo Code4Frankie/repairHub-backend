@@ -4,6 +4,8 @@ import { ok, asyncHandler } from '../utils/respond.js';
 import lookupsRoutes from './lookups.routes.js';
 import authRoutes from './auth.routes.js';
 import techniciansRoutes from './technicians.routes.js';
+import mediaRoutes from './media.routes.js';
+import adminVerificationsRoutes from './admin.verifications.routes.js';
 
 const router = express.Router();
 
@@ -23,5 +25,7 @@ router.get(
 router.use(lookupsRoutes);
 router.use(authRoutes);
 router.use(techniciansRoutes);
+router.use(mediaRoutes);
+router.use(adminVerificationsRoutes);
 
 export default router;
