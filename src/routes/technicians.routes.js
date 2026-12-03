@@ -5,6 +5,8 @@ import { AppError, ok, asyncHandler } from '../utils/respond.js';
 import validate from '../middleware/validate.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { loadProfile } from '../services/technicianProfile.js';
+import upload from '../middleware/upload.js';
+import { uploadVerificationDocument } from '../services/cloudinary.js';
 
 const router = express.Router();
 router.use('/technicians', authenticate, requireRole('TECHNICIAN'));
