@@ -18,7 +18,23 @@ describe('responses are camelCase', () => {
     assert.equal(req.data.request.deviceBrand, 'Apple');
     assert.ok('closedReason' in req.data.request);
     assert.ok(!('device_brand' in req.data.request));
-    const quotes = await call('GET', `/requests/${job.requestId}/quotes`, { token: ctx.customer.token });
+    const rq = await call('POST', '/requests', {
+      token: ctx.customer.token,
+      body: {
+        categoryId: ctx.categoryId,
+        serviceAreaId: ctx.areaId,
+        deviceBrand: 'Apple',
+        deviceModel: 'iPhone 12',
+        description: 'Cracked screen and the battery drains very fast',
+        serviceMode: 'DROP_OFF',
+      },
+    });
+    const sent = await call('POST', `/requests/${rq.data.request.id}/quotes`, {
+      token: ctx.tech.token,
+      body: { diagnosisFee: 5000, labour: 15000, estimatedHours: 2, warrantyDays: 30, lines: [] },
+    });
+    assert.equal(sent.status, 201);
+    const quotes = await call('GET', `/requests/${rq.data.request.id}/quotes`, { token: ctx.customer.token });
     assert.equal(quotes.data.items[0].diagnosisFee, 5000);
   });
 
