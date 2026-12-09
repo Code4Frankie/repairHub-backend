@@ -17,6 +17,7 @@ import claimsRoutes from './claims.routes.js';
 import jobsCancelRoutes from './jobs.cancel.routes.js';
 import jobsChangesRoutes from './jobs.changes.routes.js';
 import adminJobsRoutes from './admin.jobs.routes.js';
+import adminUsersRoutes from './admin.users.routes.js';
 import camelizeResponses from '../middleware/camelize.js';
 import quotesRoutes from './quotes.routes.js';
 
@@ -53,5 +54,6 @@ router.use(claimsRoutes);
 router.use(jobsCancelRoutes);
 router.use(jobsChangesRoutes);
 router.use(adminJobsRoutes);
+router.use(adminUsersRoutes);
 
 export default router;
