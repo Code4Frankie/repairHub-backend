@@ -19,7 +19,6 @@ import jobsChangesRoutes from './jobs.changes.routes.js';
 import adminJobsRoutes from './admin.jobs.routes.js';
 import adminUsersRoutes from './admin.users.routes.js';
 import paymentsRoutes from './payments.routes.js';
-import camelizeResponses from '../middleware/camelize.js';
 import quotesRoutes from './quotes.routes.js';
 
 const router = express.Router();
@@ -58,4 +57,3 @@ router.use(adminJobsRoutes);
 router.use(adminUsersRoutes);
 router.use(paymentsRoutes);
 
-export default router;
